@@ -6,21 +6,13 @@ Digitalized notes on functional analysis according to [Máté Matolcsi's lecture
 
 ## Build
 
-The document is written with `XeLaTeX` in mind (the preamble uses `fontspec`).
-
-Requirements:
-- `TeX Gyre Pagella`
-- `TeX Gyre Heros`
-
-On Arch `texlive-meta` covers both.
-
-Compile using the provided `latexmkrc` file:
+The document is written with `LuaLaTeX` and `XeLaTeX` in mind (the preamble uses `fontspec`).
 
 ```sh
-latexmk # build every document
+latexmk      # build the document
+latexmk -pvc # continuously rebuild and preview the document
+latexmk -c   # remove auxiliary files, pass -C to remove the PDF as well
 ```
-
-The PDF lands in the repository root, auxiliary build files in `build/`.
 
 ## Repo layout
 
