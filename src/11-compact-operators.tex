@@ -46,9 +46,22 @@
 %   [p2] Corollary 23.12: T^{-1} in B(X) uses Lemma 21.7 in its case
 %        T in B(X), not proved there
 %   [p3] Proposition 23.13: that the limit stays in M is not stated
-%   [p3] Theorem 23.15, sigma(V) = {0} and Theorem 23.17 are stated
-%        without proof, as in the source; proofs may come with the next
-%        lecture
+%   [p3] sigma(V) = {0} and Theorem 23.17 are stated without proof, as
+%        in the source; Theorem 23.19 sharpens 23.17 and is proved
+%
+%  PROOF OF THEOREM 23.15, from the lecture of 2026-11-26
+%  (scans/funkanal_261126.pdf, p1), placed under its statement so that
+%  statement and proof stay together.
+%   Corrected: the eigenvalues lambda_n not required distinct, without
+%        which the x_n need not be independent  ->  distinct;
+%        "span V_n = n"  ->  dim V_n = n; ||y_n - x|| > 1/2  ->  >= 1/2,
+%        as Lemma 5.7 gives
+%   Added (citations only): Lemma 5.7; the proof of Theorem 5.8 for
+%        V_{n-1} closed; Lemma 23.5
+%   Reported: independence of eigenvectors of distinct eigenvalues,
+%        T V_m subset V_m, and the passage from finitely many outside
+%        every ball to countability, are not stated
+%   Figure: the source's sketch of the eigenvalues, redrawn
 %
 %  OMITTED
 %   [p1] the two kernel sketches, replaced by one figure on instruction
@@ -334,6 +347,72 @@ The set of eigenvalues of a compact operator $T \in \Bopone{X}$ is countable,
 and the only possible limit point is $0$; that is, there are finitely many
 eigenvalues outside $B(0, r)$ for every $r > 0$.
 \end{theorem}
+
+% [scans/funkanal_261126.pdf, p1]
+\begin{proof}
+It is sufficient to prove that for every $\eps_0 > 0$ there are only finitely
+many eigenvalues $\lambda$ such that $\abs{\lambda} > \eps_0$. By
+contradiction, assume there is a sequence $(\lambda_n)$ of distinct
+eigenvalues such that $\abs{\lambda_n} > \eps_0$ for all $n \in \N$. Let
+$x_1, \dots, x_n$ be the eigenvectors corresponding to
+$\lambda_1, \dots, \lambda_n$, respectively, and
+$V_n = \operatorname{span}\set{x_1, \dots, x_n}$. Then
+$V_1 \subset V_2 \subset \dots$ and $\dim V_n = n$, since
+$x_1, \dots, x_n$ are independent.
+
+By the Riesz lemma, Lemma~\ref{lem:riesz}, applied in $V_n$ to the closed
+subspace $V_{n-1}$, as in the proof of Theorem~\ref{thm:locally-compact},
+let $y_n \in V_n$ with $\norm{y_n} = 1$ and $\norm{y_n - x} \ge \frac{1}{2}$
+for all $x \in V_{n-1}$. We claim $\norm{Ty_n - Ty_m} \ge \frac{1}{2}\eps_0$
+for $m < n$, which is a contradiction, because then we cannot select a
+convergent subsequence from $(Ty_n)$, but $T$ is compact,
+Lemma~\ref{lem:compact-sequential}.
+
+For $m < n$, let $Ty_n - Ty_m = \lambda_n y_n - \tilde{x}$, where
+$\tilde{x} = \lambda_n y_n - Ty_n + Ty_m$. We claim $\tilde{x} \in V_{n-1}$
+and $(T - \lambda_n I) y_n \in V_{n-1}$, so
+\[
+  \norm{\lambda_n y_n - \tilde{x}}
+  = \abs{\lambda_n}\, \Bigl\lVert y_n - \frac{1}{\lambda_n} \tilde{x}
+    \Bigr\rVert
+  \ge \frac{1}{2} \abs{\lambda_n} \ge \frac{1}{2} \eps_0 .
+\]
+We need $\tilde{x} \in V_{n-1}$, where
+$\tilde{x} = \lambda_n y_n - Ty_n + Ty_m$: $Ty_m \in V_m \subset V_{n-1}$,
+since $m < n$, and $\lambda_n y_n - Ty_n \in V_{n-1}$. We prove that
+$(T - \lambda_n I)x \in V_{n-1}$ for all $x \in V_n$. Let
+$x = \sum_{k=1}^{n} \alpha_k x_k$; then
+\[
+  (T - \lambda_n I)x = \sum_{k=1}^{n} \alpha_k (\lambda_k - \lambda_n) x_k
+  = \sum_{k=1}^{n-1} \alpha_k (\lambda_k - \lambda_n) x_k . \qedhere
+\]
+\end{proof}
+
+\begin{nfigure}{The eigenvalues of a compact $T$ lie in the disk of radius
+$\norm{T}$, Proposition~\ref{prop:bounded-spectrum}. Outside the circle of
+radius $\eps_0$ there are only finitely many of them; they can accumulate
+only at $0$.}
+\begin{tikzpicture}[scale=1.0]
+  \draw[rulegrey, -{Stealth[length=1.6mm]}] (-2.6,0) -- (2.8,0);
+  \draw[rulegrey, -{Stealth[length=1.6mm]}] (0,-2.5) -- (0,2.7);
+  \node at (2.55,2.35) {$\C$};
+  \draw[accent, thick] (0,0) circle (2.1);
+  \draw[thmaccent, thick] (0,0) circle (0.9);
+  \draw[accent] (0,0) -- (1.485,1.485);
+  \node[accent] at (1.05,1.45) {$\norm{T}$};
+  \draw[thmaccent] (0,0) -- (0.636,-0.636);
+  \node[thmaccent] at (0.62,-0.30) {$\eps_0$};
+  % finitely many eigenvalues outside the eps_0-circle
+  \foreach \x/\y in {1.6/0.5, -1.3/1.1, -0.9/-1.5, 1.1/-1.2, 0.2/1.7}
+    \fill (\x,\y) circle (0.045);
+  % eigenvalues accumulating at 0
+  \foreach \x/\y in {0.55/0.30, -0.45/0.50, 0.30/-0.55, -0.50/-0.35,
+                     0.32/0.15, -0.22/0.30, 0.14/-0.26, -0.27/-0.12,
+                     0.15/0.08, -0.10/0.13, 0.07/-0.10, -0.12/-0.05,
+                     0.05/0.03, -0.04/0.05}
+    \fill (\x,\y) circle (0.03);
+\end{tikzpicture}
+\end{nfigure}
 
 \begin{example}
 For the Volterra operator of Example~\ref{ex:volterra},

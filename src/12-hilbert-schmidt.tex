@@ -1,0 +1,129 @@
+% =====================================================================
+%  Lecture 2026-11-26
+%
+%  Theorem 23.19 repeats Theorem 23.17 and sharpens it by "of finite
+%  multiplicity"; it is typeset as a sharpening that points back, on
+%  instruction, and 23.17 keeps its statement.
+%
+%  Normalized silently:
+%   - the script H written H; "cl span" written as the closure of the
+%     span; "H = V (+) V^perp" written as V and V^perp being
+%     complementary, citing Proposition 13.16
+%   - T_lambda^r(X) read as the range of T_lambda^r
+%
+%  CORRECTED SOURCE ERRORS
+%   [p1] Theorem 23.19 proof: "by the previous lemma r = 0", which the
+%        lemma does not give, since it provides one r for both chains
+%        ->  surjectivity derived from injectivity and the stabilized
+%        range chain
+%   [p1] Hilbert-Schmidt: the statement names no scalar field, while
+%        the proof treats real H in one sentence  ->  stated for
+%        K = R or C, on instruction
+%   [p2] "if dim V^perp < 0"  ->  < infinity
+%
+%  ADDITIONS (citations only, on instruction)
+%   [p1] Theorem 23.19: Proposition 23.13 for finite multiplicity; the
+%        bounded inverse theorem, Corollary 20.3
+%   [p1] Hilbert-Schmidt: Theorems 22.1, 22.3, 23.19, Proposition 13.16,
+%        Proposition 22.6, Lemma 16.2, Theorem 23.15
+%
+%  REPORTED BUT UNMODIFIED GAPS
+%   [p1] Lemma 23.18 stated without proof, as in the source
+%   [p1] Theorem 23.19: that lambda is then a regular value, contrary to
+%        assumption, is left implicit
+%   [p1, p2] Hilbert-Schmidt:
+%        - the results cited for sigma(A) subset R, Proposition 22.6 and
+%          Lemma 16.2 (2) are stated for complex spaces; the real case
+%          rests on the source's one sentence
+%        - invariance of V, and of V^perp from A = A*, asserted
+%        - A_0 compact, and the reason an eigenvector of A_0 for
+%          lambda != 0 is a contradiction (it would lie in V cap V^perp),
+%          not stated
+%        - sigma(A_0) nonempty needs V^perp != {0}; not stated
+%        - a countable ONB of V^perp when dim V^perp = infinity, where
+%          separability is used, not constructed
+%        - that the combined family is an ONB of H, not stated
+%
+%  OMITTED
+%   [p1] course logistics in the right margin: exam dates and problem
+%        numbers for the second midterm
+%   [p2] the Exercises part, on instruction
+% =====================================================================
+
+% [p1]
+\begin{lemma}\label{lem:ascent-descent}
+Let $T \in \Bopone{X}$ be compact and $\lambda \ne 0$. Then there is an
+$r \in \N_0$ such that
+\[
+  \ker T_\lambda^r = \ker T_\lambda^{r+1} = \ker T_\lambda^{r+2} = \dots
+  \quad\text{and}\quad
+  T_\lambda^r(X) = T_\lambda^{r+1}(X) = T_\lambda^{r+2}(X) = \dots .
+\]
+\end{lemma}
+
+\begin{theorem}\label{thm:compact-spectrum-finite}
+Let $T \in \Bopone{X}$ be compact, and $X$ a Banach space. Then every nonzero
+spectral value of $T$ is an eigenvalue of finite multiplicity. This sharpens
+Theorem~\ref{thm:compact-spectrum}.
+\end{theorem}
+
+\begin{proof}
+If $\ker T_\lambda \ne \set{0}$, then $\lambda$ is an eigenvalue, of finite
+multiplicity by Proposition~\ref{prop:compact-kernel}. Assume
+$\ker T_\lambda = \set{0}$, that is, $T_\lambda$ is injective. Let $r$ be as
+in Lemma~\ref{lem:ascent-descent}, and let $x \in X$. Since
+$T_\lambda^r(X) = T_\lambda^{r+1}(X)$, there is a $z \in X$ with
+$T_\lambda^r x = T_\lambda^{r+1} z$, so $T_\lambda^r(x - T_\lambda z) = 0$,
+and as $T_\lambda^r$ is injective, $x = T_\lambda z$. So $T_\lambda(X) = X$,
+and $T_\lambda$ is injective and surjective. Therefore, by the bounded
+inverse theorem, Corollary~\ref{cor:bounded-inverse},
+$T_\lambda^{-1} \in \Bopone{X}$.
+\end{proof}
+
+% [p1]
+\section{The spectral theorem for compact self-adjoint operators}
+
+\begin{theorem}[Hilbert--Schmidt]\label{thm:hilbert-schmidt}
+Let $H$ be a separable Hilbert space over $\K = \R$ or $\C$, with
+$\dim H = \infty$, and let $A \in \Bopone{H}$ with $A = A^*$ and $A$ compact.
+Then there exist an ONB $(e_n)$ in $H$ and eigenvalues
+$(\lambda_n) \subset \R$ such that $Ae_n = \lambda_n e_n$ and
+$\lambda_n \to 0$.
+\end{theorem}
+
+\begin{proof}
+We know $\sigma(A) \subset \R$, by Theorem~\ref{thm:sa-real-spectrum}, and
+that each nonzero eigenvalue has finite multiplicity, by
+Theorem~\ref{thm:compact-spectrum-finite}. We also know that eigenvectors of
+different eigenvalues are orthogonal to each other, by
+Theorem~\ref{thm:sa-eigen}. For each eigenvalue $\lambda \ne 0$, choose an
+ONB in $\ker(A - \lambda I)$; since the kernel is finite-dimensional, this
+can be done. Denote the collection of all these by $(e_n)$.
+
+% [p2]
+Let $V = \cl{\operatorname{span}\set{e_1, e_2, \dots}}$; then $V$ is
+invariant under $A$, that is, $A(V) \subseteq V$. $V$ is closed in the
+Hilbert space $H$, so $V$ and $\orth{V}$ are complementary, by
+Proposition~\ref{prop:orth-complete}, and since $A = A^*$, $\orth{V}$ is
+also invariant under $A$. Let $A_0 = A|_{\orth{V}}$; then
+$A_0 \in \Bopone{\orth{V}}$, $A_0^* = A_0$, and $A_0$ is also compact on
+$\orth{V}$. If there were a $\lambda \ne 0$ with $\lambda \in \sigma(A_0)$,
+then $\lambda$ would have to be an eigenvalue, by
+Theorem~\ref{thm:compact-spectrum-finite}, a contradiction. So
+$\sigma(A_0) = \set{0}$. But with
+\[
+  m = \inf_{\norm{x} = 1} \ip{A_0 x}{x} , \qquad
+  M = \sup_{\norm{x} = 1} \ip{A_0 x}{x} ,
+\]
+we have $m, M \in \sigma(A_0)$, by Proposition~\ref{prop:sa-m-M-in-spectrum}.
+Therefore $\sup_{\norm{x} = 1} \ip{A_0 x}{x} = \inf_{\norm{x} = 1}
+\ip{A_0 x}{x} = 0$, so $\ip{A_0 x}{x} = 0$ for all $x \in \orth{V}$.
+Therefore, if $H$ is complex, $A_0 = 0$, by Lemma~\ref{lem:zero-operator};
+if $H$ is real, $A_0 = 0$ is still true, since $A = A^*$.
+
+If $\dim \orth{V} = \infty$, then $0$ is an eigenvalue with infinite
+multiplicity, and $\lambda_n \to 0$. If $\dim \orth{V} < \infty$, then
+$\dim V = \infty$, and for every $\eps_0 > 0$ there are finitely many
+eigenvalues $\lambda$ with $\abs{\lambda} > \eps_0$, by
+Theorem~\ref{thm:compact-eigenvalues}, so $\lambda_n \to 0$.
+\end{proof}
