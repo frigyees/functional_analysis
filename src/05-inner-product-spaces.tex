@@ -1,10 +1,19 @@
 % =====================================================================
-%  Lecture 2026-10-08
+%  Lecture 2026-10-08: Inner product spaces, best approximation,
+%                      orthogonal complements, the dual of a Hilbert
+%                      space
 %
-%  Normalized silently to the conventions of the earlier lectures:
+%  STRUCTURE
+%   - sections follow the source
+%   - Proposition 12.3 (induced norm) placed before Definition 12.4
+%     (Hilbert space), which uses the norm (full review)
+%   - Remark 13.3 and Figure 13.1 placed after the proof of Theorem 13.2
+%     (full review)
+%
+%  NORMALIZED SILENTLY
 %   - the ambient space is X, a Hilbert space H, a subspace M; the
-%     source's V, U, W, the script Y and the script H are renamed, and
-%     a pair of complementary subspaces is M, N with components x_M, x_N
+%     source's V, U, W, the script Y and the script H are renamed, and a
+%     pair of complementary subspaces is M, N with components x_M, x_N
 %   - functionals are f, as in Sections 9 to 11; the source's phi, the
 %     representing vector v and the auxiliary vector w are renamed f, y
 %     and z
@@ -119,16 +128,16 @@ $\ip{x}{\alpha y} = \bar{\alpha}\ip{x}{y}$, by conjugate symmetry and
 linearity in the first variable.
 \end{remark}
 
-\begin{definition}[Hilbert space]\label{def:hilbert}
-A \emph{Hilbert space} is an inner product space that is complete with
-respect to the norm $\norm{x} = \sqrt{\ip{x}{x}}$, $x \in X$.
-\end{definition}
-
 \begin{proposition}\label{prop:induced-norm}
 $\norm{x} = \sqrt{\ip{x}{x}}$ is a norm on $X$, the \emph{induced norm}. Its
 metric $d(x,y) = \norm{x - y} = \sqrt{\ip{x - y}{x - y}}$, as in
 Definition~\ref{def:norm}, is the \emph{induced metric}.
 \end{proposition}
+
+\begin{definition}[Hilbert space]\label{def:hilbert}
+A \emph{Hilbert space} is an inner product space that is complete with
+respect to the norm $\norm{x} = \sqrt{\ip{x}{x}}$, $x \in X$.
+\end{definition}
 
 \begin{definition}[Orthogonality]\label{def:orthogonal}
 Vectors $x, y \in X$ are \emph{orthogonal}, written $x \perp y$, if
@@ -230,27 +239,7 @@ where $\operatorname{dist}(x, M) = \inf\set{\norm{x - m} : m \in M}$, as in
 Lemma~\ref{lem:riesz}.
 \end{theorem}
 
-\begin{remark}\label{rem:minimizing-closed}
-If $X$ is complete, a subset of $X$ is complete exactly when it is closed, so
-in a Hilbert space the hypothesis reads: $M$ is nonempty, convex and closed.
-\end{remark}
-
-\begin{nfigure}{The closest point $y \in M$ to a point $x$ outside the convex
-set $M$.}
-\begin{tikzpicture}[scale=0.9]
-  \draw[rulegrey, rounded corners=4pt] (-0.4,-0.6) rectangle (6.4,3.0);
-  \node at (6.05,2.7) {$X$};
-  \draw[accent, thick, fill=defbg] (1.8,1.2) ellipse (1.3 and 0.95);
-  \node[accent] at (1.15,1.9) {$M$};
-  \fill (3.1,1.2) circle (0.045);
-  \fill (4.9,1.2) circle (0.045);
-  \draw (3.1,1.2) -- (4.9,1.2);
-  \node[left] at (3.05,1.15) {$y$};
-  \node[right] at (4.95,1.2) {$x$};
-\end{tikzpicture}
-\end{nfigure}
-
-\begin{proof}[Proof of Theorem~\ref{thm:minimizing}]
+\begin{proof}
 As $M$ is nonempty, $\delta = \operatorname{dist}(x, M)$ is finite, and by the
 definition of the infimum there are $y_n \in M$ with
 $\norm{y_n - x} \to \delta$. We show that $(y_n)$ is Cauchy. Apply the
@@ -284,6 +273,26 @@ $y_2$ in place of $y_n$ and $y_m$, gives
 \]
 so $y_1 = y_2$.
 \end{proof}
+
+\begin{remark}\label{rem:minimizing-closed}
+If $X$ is complete, a subset of $X$ is complete exactly when it is closed, so
+in a Hilbert space the hypothesis reads: $M$ is nonempty, convex and closed.
+\end{remark}
+
+\begin{nfigure}{The closest point $y \in M$ to a point $x$ outside the convex
+set $M$.}
+\begin{tikzpicture}[scale=0.9]
+  \draw[rulegrey, rounded corners=4pt] (-0.4,-0.6) rectangle (6.4,3.0);
+  \node at (6.05,2.7) {$X$};
+  \draw[accent, thick, fill=defbg] (1.8,1.2) ellipse (1.3 and 0.95);
+  \node[accent] at (1.15,1.9) {$M$};
+  \fill (3.1,1.2) circle (0.045);
+  \fill (4.9,1.2) circle (0.045);
+  \draw (3.1,1.2) -- (4.9,1.2);
+  \node[left] at (3.05,1.15) {$y$};
+  \node[right] at (4.95,1.2) {$x$};
+\end{tikzpicture}
+\end{nfigure}
 
 \begin{definition}\label{def:orth-set}
 A vector $x \in X$ is \emph{orthogonal} to a set $M \subset X$, written

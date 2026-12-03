@@ -1,23 +1,28 @@
 % =====================================================================
-%  Lecture 2026-10-01
+%  Lecture 2026-10-01: Invertible operators, dual spaces, reflexivity,
+%                      the dual of C[a,b]
 %
-%  Reordered: the proof of the ell_p-ell_q duality theorem follows its
-%  statement directly, and the reflexivity block comes after it; in the
-%  source the reflexivity block sits between statement and proof. Within
-%  that block, the remark introducing the natural map j precedes the
-%  definition of reflexivity, which uses j.
+%  STRUCTURE
+%   - the proof of the ell_p-ell_q duality theorem follows its statement
+%     directly, and the reflexivity block comes after it; in the source
+%     the reflexivity block sits between statement and proof
+%   - within the reflexivity block, the remark introducing the natural
+%     map j precedes the definition of reflexivity, which uses j
+%   - cross-references added after the lecture of 2026-10-22: Remark
+%     11.5 and the proof of Proposition 11.7 cite Remark 18.4, which
+%     proves ||g_x|| = ||x||
+%   - renamed after the lecture of 2026-10-08: Theorem 11.10, which the
+%     source calls the Riesz representation, is titled "Representation
+%     of (C[a,b])'", so that the name belongs to the Hilbert-space
+%     theorem
+%   - the remark on 1/(1 - z) placed after the proof of Proposition 10.4
+%     (full review)
 %
-%  Cross-references added after the lecture of 2026-10-22: Remark 11.5
-%  and the proof of Proposition 11.7 cite Remark 18.4, which proves the
-%  announced equality ||g_x|| = ||x|| from Hahn-Banach.
-%
-%  Renamed after the lecture of 2026-10-08: Theorem 11.10, which the
-%  source calls the Riesz representation, is titled "Representation of
-%  (C[a,b])'", so that the name Riesz representation belongs to the
-%  Hilbert-space theorem of that lecture.
-%
-%  Presentation normalized silently: the summation index in the Neumann
-%  series proof, which switched between N and n.
+%  NORMALIZED SILENTLY
+%   - the summation index in the Neumann series proof, which switched
+%     between N and n
+%   - the items of Proposition 10.3 cited as (1) to (4), as enumerated
+%     (full review)
 %
 %  CORRECTED SOURCE ERRORS
 %   [p1] finite-dimensional duality proof: gamma_k = f(alpha_k)  ->
@@ -70,7 +75,7 @@
 %        to w
 %
 %  OMITTED
-%   [p1] course logistics in the right margin; two quotations
+%   [p1] two quotations
 %   [p1] the f <-> gamma box diagram, which the formula carries
 %   [p1, p2] doodles unconnected to the material
 % =====================================================================
@@ -102,9 +107,9 @@ $T \in \operatorname{End}(\K^n)$, the following are equivalent.
 \end{proposition}
 
 \begin{proof}
-The equivalence of (i), (ii) and (iii) is a result of linear algebra. An
-invertible $T$ is bijective, so (iv) implies (i). Conversely, if (i), and
-hence (ii), holds, then $T$ is a bijection, and $T^{-1}$ is linear as the
+The equivalence of (1), (2) and (3) is a result of linear algebra. An
+invertible $T$ is bijective, so (4) implies (1). Conversely, if (1), and
+hence (2), holds, then $T$ is a bijection, and $T^{-1}$ is linear as the
 inverse of a linear bijection. It is bounded automatically, because $\K^n$
 is finite-dimensional, by Example~\ref{ex:finite-dim-bounded}. So $T$ is
 invertible.
@@ -118,13 +123,7 @@ $I - T$ is invertible, and
 \]
 \end{proposition}
 
-\begin{remark}
-Many calculations with bounded linear operators are similar to those with
-complex numbers. For example, if $z \in \C$ and $\abs{z} < 1$, then
-$\frac{1}{1-z} = \sum_{k=0}^{\infty} z^k$.
-\end{remark}
-
-\begin{proof}[Proof of Proposition~\ref{prop:neumann}]
+\begin{proof}
 Let $S_N = \sum_{k=0}^{N} T^k$. For $N > M$,
 \[
   \norm{S_N - S_M}
@@ -159,6 +158,12 @@ limit:
 So $S(I-T) = (I-T)S = I$. Hence $I - T$ is a bijection with inverse
 $S \in \Bopone{X}$.
 \end{proof}
+
+\begin{remark}
+Many calculations with bounded linear operators are similar to those with
+complex numbers. For example, if $z \in \C$ and $\abs{z} < 1$, then
+$\frac{1}{1-z} = \sum_{k=0}^{\infty} z^k$.
+\end{remark}
 
 \begin{proposition}\label{prop:bounded-below}
 Let $T \in \Bop{X}{Y}$ be surjective, and suppose there is a $b > 0$ such
@@ -197,17 +202,17 @@ $(\R^n, \norm{\cdot}_2)' = (\R^n, \norm{\cdot}_2)$.
 
 \begin{proof}
 The identification is given by the standard inner product
-$\langle x, \gamma \rangle = \sum_{k=1}^{n} x_k \gamma_k$. Let $f$ be a
+$\ip{x}{\gamma} = \sum_{k=1}^{n} x_k \gamma_k$. Let $f$ be a
 linear functional on $(\R^n, \norm{\cdot}_2)$ and $e_1, \dots, e_n$ the
 standard basis. For $x = \sum_{k=1}^{n} \alpha_k e_k$ linearity gives
 $f(x) = \sum_{k=1}^{n} \alpha_k f(e_k)$. Let $\gamma_k = f(e_k)$; then
 \[
-  f(x) = \sum_{k=1}^{n} \alpha_k \gamma_k = \langle \alpha, \gamma \rangle ,
+  f(x) = \sum_{k=1}^{n} \alpha_k \gamma_k = \ip{\alpha}{\gamma} ,
 \]
 where $\alpha = x$, since the coordinates of $x$ in the standard basis are
 its entries. So every linear functional is represented by an inner product
 with a vector $\gamma \in \R^n$. Conversely, each $\gamma$ defines the
-functional $f_\gamma = \langle \cdot\,, \gamma \rangle$, which is bounded by
+functional $f_\gamma = \ip{\cdot}{\gamma}$, which is bounded by
 Example~\ref{ex:finite-dim-bounded}. The map $\gamma \mapsto f_\gamma$ is
 linear, and injective because $f_\gamma(e_k) = \gamma_k$. It is therefore a
 linear bijection between $\R^n$ and $(\R^n, \norm{\cdot}_2)'$.
@@ -216,13 +221,13 @@ It remains to check $\norm{f} = \norm{\gamma}_2$. By the Cauchy--Schwarz
 inequality,
 \[
   \norm{f} = \sup_{\norm{x}_2 \le 1} \abs{f(x)}
-  = \sup_{\norm{x}_2 \le 1} \abs{\langle x, \gamma \rangle}
+  = \sup_{\norm{x}_2 \le 1} \abs{\ip{x}{\gamma}}
   \le \sup_{\norm{x}_2 \le 1} \norm{x}_2 \norm{\gamma}_2
   \le \norm{\gamma}_2 .
 \]
 If $\gamma = 0$ both sides vanish. Otherwise Cauchy--Schwarz attains
 equality at $x = \gamma / \norm{\gamma}_2$, which has $\norm{x}_2 = 1$ and
-$\langle x, \gamma \rangle = \norm{\gamma}_2$. So
+$\ip{x}{\gamma} = \norm{\gamma}_2$. So
 $\norm{f} \ge \norm{\gamma}_2$, and hence $\norm{f} = \norm{\gamma}_2$.
 \end{proof}
 

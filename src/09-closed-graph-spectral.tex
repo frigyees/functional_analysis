@@ -1,11 +1,17 @@
 % =====================================================================
-%  Lecture 2026-11-05
+%  Lecture 2026-11-05: The closed graph theorem, resolvent and spectrum
 %
-%  Moved and reordered:
-%   - "Lemma 1" (X x Y is Banach) is the proof of Proposition 20.4; it is
-%     typeset there, in fragment 08, on instruction
+%  STRUCTURE
+%   - the date marker on page 1 reads 26 10 05 and is taken as a slip
+%   - the first part continues Section 20; Section 21 carries the
+%     source's heading
+%   - "Lemma 1" (X x Y is Banach) is the proof of Proposition 20.4; it
+%     is typeset there, in fragment 08, on instruction
 %   - "Lemma 2" is placed before the closed graph theorem, whose proof
 %     cites it
+%
+%  NORMALIZED SILENTLY
+%   none
 %
 %  CORRECTED SOURCE ERRORS
 %   [p1] resolvent "of X"  ->  of T at lambda
@@ -18,11 +24,13 @@
 %        closed case only
 %
 %  ADDITIONS
-%   [p1] the domain Ran(T - lambda I) of R_lambda(T) named, and "densely
+%   [p1] the domain im(T - lambda I) of R_lambda(T) named, and "densely
 %        defined" glossed, since the definition of the spectrum uses them
 %   [p1] integral-equation example: Example 8.10 cited for T in B(X)
-%   [p2] shift example: Example 16.10 cited for S
 %   [p1] Lemma 20.8 noted as the subspace case of Remark 13.3
+%   [p2] shift example: Example 16.10 cited for S
+%   [p2] resolvent lemma: the case T in B(X) reduced to the closed case
+%        by continuity (full review)
 %
 %  REPORTED BUT UNMODIFIED GAPS
 %   [p1] closed graph theorem: the implications (1) and (3) => (2) and
@@ -36,7 +44,7 @@
 %   [p2] shift example: injectivity of S, and the reason {y_1 = 0} is
 %        not dense, not stated, on instruction
 %   [p2] resolvent lemma: that T - lambda I and its inverse are closed
-%        is asserted, on instruction; the case T in B(X) is not proved
+%        is asserted, on instruction
 %
 %  OMITTED
 %   none
@@ -122,7 +130,7 @@ Let $X$ be a Banach space, $T \colon \operatorname{Dom} T \subset X \to X$
 linear with $\operatorname{Dom} T$ a subspace, and $\lambda \in \C$. Then
 $R_\lambda(T) = (T - \lambda I)^{-1}$, if it exists, that is, if
 $T - \lambda I$ is injective, is called the \emph{resolvent} of $T$ at
-$\lambda$. It is defined on $\operatorname{Ran}(T - \lambda I)$, the range of
+$\lambda$. It is defined on $\operatorname{im}(T - \lambda I)$, the range of
 $T - \lambda I$.
 \end{definition}
 
@@ -143,7 +151,7 @@ $x = R_\lambda(T) y$.
 Let $X$ be a Banach space and $T \colon \operatorname{Dom} T \subset X \to X$
 linear. We say that $\lambda \in \C$ is a \emph{regular value} of $T$ if
 $R_\lambda(T) = (T - \lambda I)^{-1}$ exists, is bounded and is densely
-defined, that is, its domain $\operatorname{Ran}(T - \lambda I)$ is dense in
+defined, that is, its domain $\operatorname{im}(T - \lambda I)$ is dense in
 $X$. If $\lambda$ is not a regular value, then we call it a value in the
 \emph{spectrum} of $T$.
 \[
@@ -176,7 +184,7 @@ $(S - \lambda I)^{-1}$ exists; it is
 \[
   S^{-1} \colon (y_1, y_2, y_3, \dots) \longmapsto (y_2, y_3, \dots) ,
   \qquad
-  \operatorname{Dom}(S^{-1}) = \operatorname{Ran} S
+  \operatorname{Dom}(S^{-1}) = \operatorname{im} S
   = \set{y \in \lp{2} \mid y_1 = 0} ,
 \]
 with $S^{-1} \colon \operatorname{Dom}(S^{-1}) \to \lp{2}$. So $S^{-1}$ is not
@@ -191,10 +199,15 @@ $X$.
 \end{lemma}
 
 \begin{proof}
+If $T \in \Bopone{X}$, then $T$ is closed: if $x_n \to x$ and
+$Tx_n \to y$, then $Tx_n \to Tx$ by Theorem~\ref{thm:bounded-continuous},
+so $y = Tx$, and Proposition~\ref{prop:closed-sequential} applies. So
+it suffices to treat closed $T$.
+
 If $T$ is closed, then $T - \lambda I$ is closed, and
 $(T - \lambda I)^{-1}$ is also closed. But $(T - \lambda I)^{-1}$ is bounded
 and densely defined: $\operatorname{Dom}((T - \lambda I)^{-1})
-= \operatorname{Ran}(T - \lambda I)$ is dense. This implies that
+= \operatorname{im}(T - \lambda I)$ is dense. This implies that
 $\operatorname{Dom}((T - \lambda I)^{-1})$ is closed, by the closed graph
 theorem, Theorem~\ref{thm:closed-graph}. So
 $\operatorname{Dom}((T - \lambda I)^{-1}) = X$.

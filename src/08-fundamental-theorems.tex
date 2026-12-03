@@ -1,17 +1,23 @@
 % =====================================================================
-%  Lecture 2026-10-29
+%  Lecture 2026-10-29: Representation of (C[a,b])', Baire category,
+%                      uniform boundedness, types of convergence, open
+%                      mapping theorem, closed operators
 %
-%  Reordered:
+%  STRUCTURE
+%   - the first part continues Section 18; Section 19 carries the
+%     source's heading, the heading of Section 20 is coined
 %   - the uniform boundedness principle is stated directly before its
 %     proof, after Baire's theorem, which the proof uses; the source
 %     states it before the category material and proves it after
-%   - the product-space proposition is placed before the definition of
-%     a closed operator, which uses the norm of X x Y
+%   - the product-space proposition is placed before the definition of a
+%     closed operator, which uses the norm of X x Y
 %   - the differentiation example, claimed before the product-space
 %     proposition and verified after the sequential criterion, is given
 %     once, after the criterion it uses
+%   - the proof of Proposition 20.4 comes from the lecture of
+%     2026-11-05, page 1, and is tagged [261105 p1]
 %
-%  Normalized silently:
+%  NORMALIZED SILENTLY
 %   - B_r(x_0) written B(x_0, r), as everywhere else
 %   - ||phi_N(g)|| and ||f(Tx) - f(T_n x)|| written with absolute values
 %   - the question "What about R \ Q?" turned into a pointer to the
@@ -444,7 +450,7 @@ $\norm{(x,y)} = \norm{x} + \norm{y}$. If $X$ and $Y$ are Banach spaces, then
 $X \times Y$ is also a Banach space.
 \end{proposition}
 
-% [scans/funkanal_261105.pdf, p1]
+% [261105 p1]
 \begin{proof}
 Let $X$ and $Y$ be Banach spaces, and take a Cauchy sequence
 $(x_n, y_n) \subset X \times Y$. Then $(x_n)$ is Cauchy in $X$, since

@@ -1,5 +1,18 @@
 % =====================================================================
-%  Lecture 2026-09-17
+%  Lecture 2026-09-17: Separability and completeness of the standard
+%                      spaces, compact sets, Arzela-Ascoli
+%
+%  STRUCTURE
+%   - separability and completeness come before compactness; the
+%     lecture treated compactness first, and the Arzela-Ascoli proof
+%     needs completeness of C[a,b]
+%   - Section 4 retitled to cover separability and completeness (full
+%     review)
+%   - the discussion of the C[0,1] counterexample typeset as its proof
+%     (full review)
+%
+%  NORMALIZED SILENTLY
+%   none
 %
 %  CORRECTED SOURCE ERRORS
 %   [p1] "closed and finite" in the last line of the local-compactness
@@ -10,8 +23,10 @@
 %        with no range for p  ->  1 <= p < infinity
 %   [p3] dense subset of K^n given as Q^n  ->  Q^n for K = R, and
 %        (Q + iQ)^n for K = C
-%   [p4] L^p(R) written with a superscript  ->  L_p(R), the subscript
-%        used everywhere else
+%   [p4] L_p(R) claimed separable via polynomials, which are not in
+%        L_p(R)  ->  L_p(R) dropped from the example
+%   [p4] rational polynomial coefficients  ->  Q + iQ when K = C, in the
+%        L_p and C[0,1] separability examples
 %
 %  ADDITIONS
 %   [p1] Riesz lemma: the membership x_1 in M, and the passage from the
@@ -29,7 +44,7 @@
 %        proved, where the source draws it
 %   [p3] the reason the x^n attempt fails, namely that its limit is
 %        continuous
-%   [p6] Arzelà-Ascoli: finiteness of the minimum of the delta_i and of
+%   [p6] Arzela-Ascoli: finiteness of the minimum of the delta_i and of
 %        the maximum of the N_j; the rational point chosen in each
 %        covering set; the appeal to completeness of C[a,b]; the passage
 %        from sequences in S to sequences in the closure
@@ -46,12 +61,12 @@
 %        that the completion is the Sobolev space are all asserted
 %
 %  OMITTED
-%   [p3] the small x^n sketch, which the computation already carries
 %   [p1, p2] doodles unconnected to the material
+%   [p3] the small x^n sketch, which the computation already carries
 % =====================================================================
 
 % [p3]
-\section{Separable spaces}
+\section{Separability and completeness of the standard spaces}
 
 \begin{definition}[Countable set]\label{def:countable}
 A set $S$ is \emph{countable} if it is finite or can be listed as
@@ -144,7 +159,7 @@ merely coordinatewise, so $x_m \to x$ in $\lp{p}$.
 $(\Cont{0,1}, \norm{\cdot}_p)$ is not complete, for $1 \le p < \infty$.
 \end{counterexample}
 
-\begin{solution}[Discussion]
+\begin{proof}
 A first attempt takes $f_n(x) = x^n$. These are continuous, and
 \[
   \norm{f_n - 0}_p = \Bigl(\int_0^1 x^{np} \dd x\Bigr)^{1/p}
@@ -181,7 +196,7 @@ arbitrary, $g \equiv 0$ on $[0, \frac{1}{2})$; continuity gives
 $g(\frac{1}{2}) = 0$. The same estimate on $[\frac{1}{2}, 1]$, where
 $f_n \equiv 1$, gives $g \equiv 1$ there, so $g(\frac{1}{2}) = 1$. This is a
 contradiction, so no continuous limit exists.
-\end{solution}
+\end{proof}
 
 \begin{nfigure}{The ramps $f_n$ and the step function they approach. The step
 function is not continuous, so the limit leaves $C[0,1]$.}
@@ -209,13 +224,14 @@ function is not continuous, so the limit leaves $C[0,1]$.}
 
 % [p4]
 \begin{example}\label{ex:Lp-sep}
-$\Lp{p}[0,1]$ and $\Lp{p}(\R)$ are Banach and separable for
-$1 \le p < \infty$. For $\Lp{p}[0,1]$ either description may be used: the
+$\Lp{p}[0,1]$ is Banach and separable for $1 \le p < \infty$. Either
+description may be used: the
 completion of $(\Cont{0,1}, \norm{\cdot}_p)$, or the Lebesgue measurable $f$
 with $(\int \abs{f}^p)^{1/p} < \infty$. Separability comes from the
 polynomials with rational coefficients,
-$p(x) = q_m x^m + \dots + q_1 x + q_0$ with $q_i \in \Q$, which are dense by
-Bernstein's theorem.
+$p(x) = q_m x^m + \dots + q_1 x + q_0$ with $q_i \in \Q$, or
+$q_i \in \Q + i\Q$ when $\K = \C$, which are dense by Bernstein's
+theorem.
 \end{example}
 
 \begin{theorem}\label{thm:C-sup-banach}
@@ -252,7 +268,8 @@ so $f \in \Cont{0,1}$.
 \begin{example}\label{ex:C-sup-sep}
 $(\Cont{0,1}, \norm{\cdot}_\infty)$ is also separable: the separability
 argument of Example~\ref{ex:Lp-sep}, with polynomials with rational
-coefficients, applies here as well.
+coefficients, or coefficients in $\Q + i\Q$ when $\K = \C$, applies here as
+well.
 \end{example}
 
 \begin{example}\label{ex:Crp}
@@ -302,7 +319,7 @@ A set $K \subset \R^n$ is compact if and only if it is closed and bounded.
 
 \begin{definition}[Local compactness]\label{def:locally-compact}
 A metric space $(X,d)$ is \emph{locally compact} if every $x \in X$ has a
-neighbourhood $B(x, \eps)$ whose closure $\cl{B(x,\eps)}$ is compact.
+neighborhood $B(x, \eps)$ whose closure $\cl{B(x,\eps)}$ is compact.
 \end{definition}
 
 \begin{definition}[Relative compactness]\label{def:rel-compact}

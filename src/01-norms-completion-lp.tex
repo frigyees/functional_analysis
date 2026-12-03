@@ -1,13 +1,24 @@
 % =====================================================================
-%  Lecture 2026-09-10
+%  Lecture 2026-09-10: Metric spaces, normed spaces and the p-norms,
+%                      equivalent norms
+%
+%  STRUCTURE
+%   - completion is grouped with the metric-space recap; the lecture
+%     reached completion only after Hoelder and Minkowski
+%   - the Cauchy-Schwarz remark placed after the proof of Hoelder's
+%     inequality, so that statement and proof stay together (full
+%     review)
+%
+%  NORMALIZED SILENTLY
+%   none
 %
 %  CORRECTED SOURCE ERRORS
-%   [p1] Hölder stated for 1 <= p <= infinity, proved only for
+%   [p1] Hoelder stated for 1 <= p <= infinity, proved only for
 %        1 < p < infinity  ->  hypothesis 1 < p < infinity, endpoint
 %        pair (1, infinity) stated and proved separately
-%   [p1] Hölder statement indexed the left sum by i and one right factor
+%   [p1] Hoelder statement indexed the left sum by i and one right factor
 %        by j  ->  index j throughout
-%   [p1] final Hölder chain "= 1 = ||x||_p ||y||_q" held only under the
+%   [p1] final Hoelder chain "= 1 = ||x||_p ||y||_q" held only under the
 %        normalisation  ->  scaling step written out, equality now true
 %        as stated
 %   [p1] (p-1)q = p rearranged to q = (p-1)/p  ->  q = p/(p-1)
@@ -19,6 +30,9 @@
 %   [p2] lemma proof "Goal: ||sum a_i x_i|| > C"  ->  >= C
 %   [p2] exercise 1 chain used a strict inequality between the two tail
 %        sums  ->  non-strict
+%   [p2] measure-space remark: L_p called a Banach space without
+%        identifying functions equal almost everywhere  ->  identification
+%        stated (full review)
 %
 %  ADDITIONS
 %   [p1] definitions of metric space, Cauchy sequence and completeness,
@@ -41,6 +55,8 @@
 %   [p2] lemma proof: reduction to sum |a_i| = 1 by homogeneity,
 %        Bolzano-Weierstrass named, continuity of the norm and of the
 %        coefficient map named
+%   [p2] exercise 1: every ell_p lies in ell_infty, since |x_j| -> 0
+%        (full review)
 %   [p3] max over i = 1, ..., n quantified; transitivity of equivalence
 %        written out
 %
@@ -50,8 +66,8 @@
 %        counterexample
 %   [p2] that C[0,1] is dense in L_p[0,1] is implicit in the definition
 %        by completion and is not discussed
-%   [p2] Hölder and Minkowski for sequences and for functions stated
-%        without proof, as in the source and the syllabus
+%   [p2] Hoelder and Minkowski for sequences and for functions stated
+%        without proof, as in the source
 %   [p2] completion proposition stated without proof
 %   [p2] exercise 2 argues on representatives; that the induced map
 %        L_{p'}[0,1] -> L_p[0,1] is injective is not established
@@ -59,10 +75,10 @@
 %
 %  OMITTED
 %   [p1] the Wasserstein distance passage in full, with its two figures
-%   [p2] boxed homework note on L_p(R) and L_{p'}(R), one word illegible
+%   [p1, p2] doodles unconnected to the material
+%   [p2] boxed exercise note on L_p(R) and L_{p'}(R), one word illegible
 %   [p3] closing exercise on the equivalence of ||.||_1 and ||.||_2 on
 %        ell_1, unsolved in the source
-%   [p1, p2] doodles unconnected to the material
 % =====================================================================
 
 % [p1]
@@ -159,10 +175,6 @@ where $x \cdot y = (x_1y_1, \dots, x_ny_n)$. The inequality also holds for the
 endpoint pair $(p,q) = (1,\infty)$ and, by symmetry, for $(\infty, 1)$.
 \end{theorem}
 
-\begin{remark}
-For $p = q = 2$ the inequality is the Cauchy--Schwarz inequality.
-\end{remark}
-
 \begin{proof}
 The endpoint case is immediate:
 $\sum_j \abs{x_j y_j} \le (\max_j \abs{y_j}) \sum_j \abs{x_j}
@@ -211,7 +223,7 @@ put $\tilde{x} = x / \norm{x}_p$ and $\tilde{y} = y / \norm{y}_q$, so that
 $\norm{\tilde{x}}_p = \norm{\tilde{y}}_q = 1$. Both sides of
 \eqref{eq:holder} are positively homogeneous of degree one in $x$ and in $y$
 separately, so \eqref{eq:holder} for the pair $x, y$ is equivalent to
-\eqref{eq:holder} for the normalised pair $\tilde{x}, \tilde{y}$. It therefore
+\eqref{eq:holder} for the normalized pair $\tilde{x}, \tilde{y}$. It therefore
 suffices to treat the case
 $\sum_j \abs{x_j}^p = \sum_j \abs{y_j}^q = 1$.
 
@@ -224,6 +236,10 @@ $b = \abs{y_j}$ and summing over $j$,
   = \frac{1}{p} + \frac{1}{q} = 1 = \norm{x}_p \norm{y}_q . \qedhere
 \]
 \end{proof}
+
+\begin{remark}
+For $p = q = 2$ the inequality is the Cauchy--Schwarz inequality.
+\end{remark}
 
 \begin{theorem}[Minkowski's inequality]\label{thm:minkowski}
 Let $1 \le p < \infty$. Then $\norm{x+y}_p \le \norm{x}_p + \norm{y}_p$ for
@@ -307,7 +323,9 @@ $1 \le p < \infty$. Then
   \qquad
   \norm{f}_p = \Bigl(\int_X \abs{f}^p \dd\mu\Bigr)^{1/p},
 \]
-and $\Lp{p}(X, \mathcal{A}, \mu)$ is a Banach space.
+where two functions are identified when they agree outside a set of measure
+zero. With this identification $\Lp{p}(X, \mathcal{A}, \mu)$ is a Banach
+space.
 \end{remark}
 
 \begin{exercise}\label{exc:lp-inclusion}
@@ -324,7 +342,9 @@ $\abs{x_j}^{p'} \le \abs{x_j}^{p}$, whence
 \]
 The remaining finitely many terms are finite, so
 $\sum_j \abs{x_j}^{p'} < \infty$, that is $x \in \lp{p'}$. In particular
-$\lp{1} \subset \lp{3/2} \subset \lp{2} \subset \dots \subset \lp{\infty}$.
+$\lp{1} \subset \lp{3/2} \subset \lp{2} \subset \dots$, and every
+$\lp{p}$ lies in $\lp{\infty}$, since $\abs{x_j} \to 0$ makes $x$
+bounded.
 \end{solution}
 
 \begin{exercise}\label{exc:Lp-inclusion}
@@ -421,7 +441,7 @@ $\norm{x} \ge C \norm{x}_1$ for all $x \in X$. In the other direction,
   = c' \norm{x}_1 ,
 \]
 with $c' = \max_{1 \le i \le n} \norm{x_i} > 0$, the maximum being positive
-because the basis vectors are non-zero. So every norm on $X$ is equivalent to
+because the basis vectors are nonzero. So every norm on $X$ is equivalent to
 $\norm{\cdot}_1$.
 
 Equivalence of norms is transitive: if

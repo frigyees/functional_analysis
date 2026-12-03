@@ -1,11 +1,22 @@
 % =====================================================================
-%  Lecture 2026-11-19
+%  Lecture 2026-11-19: Compact operators, the spectrum of a compact
+%                      operator
 %
-%  Normalized silently:
+%  STRUCTURE
+%   - the date marker on page 1 reads 26 11 29; page 3 gives 2026-11-19,
+%     and the marker is taken as a slip
+%   - Section 23 carries the source's heading; the heading of Section 24
+%     is coined, splitting off the spectral results (full review)
+%   - the proof of Theorem 24.3 comes from the lecture of 2026-11-26,
+%     page 1, tagged [261126 p1], and is placed under its statement so
+%     that statement and proof stay together
+%   - Figure 24.1 redraws the source's sketch of the eigenvalues
+%
+%  NORMALIZED SILENTLY
 %   - B_1(0) and B_r(0) written B(0,1) and B(0,r)
 %   - T_lambda = T - lambda I restated for Banach spaces; Section 22
 %     introduced it for H
-%   - "Ran T_N = N" written dim Ran T_N = N; "ker(W - mu I) < infinity"
+%   - "Ran T_N = N" written dim im T_N = N; "ker(W - mu I) < infinity"
 %     written dim ker(W - mu I) < infinity
 %   - in the diagonal example, the final bound with ||x|| in place of
 %     ||x_k||
@@ -17,51 +28,46 @@
 %   [p3] kernel proposition: ||x_n|| < 1 in the closed unit ball  ->  <=
 %   [p3] kernel corollary: the second binomial sum starts at k = 0,
 %        producing T^{-1}  ->  k = 1
+%   [261126 p1] Theorem 24.3 proof: the eigenvalues lambda_n not
+%        required distinct, without which the x_n need not be
+%        independent  ->  distinct; "span V_n = n"  ->  dim V_n = n;
+%        ||y_n - x|| > 1/2  ->  >= 1/2, as Lemma 5.7 gives
 %
-%  ADDITIONS (citations only, on instruction)
+%  ADDITIONS
 %   [p1] Volterra: Theorem 6.3 cited
 %   [p1] Lemma 23.4: Lemma 5.3 and Corollary 5.9 cited
 %   [p1] Lemma 23.5: Theorem 5.2 cited
 %   [p1] Lemma 23.7: the proof of Theorem 5.8 cited for finite-
 %        dimensional subspaces being closed, and Theorem 5.4 via
 %        Theorem 3.3 for relative compactness
+%   [p1] Lemma 23.5 (<=): sequences in the closure of T(B) treated by
+%        approximation from T(B) (full review)
+%   [p1] Theorem 23.8: the bound C on ||x_n||, the choice of r, and the
+%        convergence of (T_r y_n) written (full review)
 %   [p2] diagonal example: Example 8.8 cited for T bounded, Theorem 4.10
 %        for ell_2 Banach
 %   [p2] weak to strong: Proposition 19.2 cited for boundedness and
 %        uniqueness of weak limits
 %   [p2] Corollary 23.12: Lemma 23.4 (2) cited for the contradiction
+%   [p2] Corollary 23.12: Lemma 21.7 cited for T^{-1} defined on X
 %   [p3] kernel proposition: Corollary 5.9 cited
+%   [261126 p1] Theorem 24.3 proof: Lemma 5.7, the proof of Theorem 5.8
+%        for V_{n-1} closed, and Lemma 23.5 cited
 %
 %  REPORTED BUT UNMODIFIED GAPS
 %   [p1] Volterra: only the image of the unit ball is checked, and that
 %        Vf is continuous is not stated
-%   [p1] Lemma 23.5 (<=): sequences in T(B) are treated, not sequences in
-%        its closure
 %   [p1] Corollary 23.6: the double subsequence extraction for T_1 + T_2
 %        is not written
-%   [p1] Theorem 23.8: the bound on ||x_n||, the choice of r, and the
-%        convergence of (T_r y_n) are not written
 %   [p2] Theorem 23.10: f o T in X' and norm convergence implying weak
 %        convergence are not stated
-%   [p2] Corollary 23.12: T^{-1} in B(X) uses Lemma 21.7 in its case
-%        T in B(X), not proved there
-%   [p3] Proposition 23.13: that the limit stays in M is not stated
-%   [p3] sigma(V) = {0} and Theorem 23.17 are stated without proof, as
-%        in the source; Theorem 23.19 sharpens 23.17 and is proved
-%
-%  PROOF OF THEOREM 23.15, from the lecture of 2026-11-26
-%  (scans/funkanal_261126.pdf, p1), placed under its statement so that
-%  statement and proof stay together.
-%   Corrected: the eigenvalues lambda_n not required distinct, without
-%        which the x_n need not be independent  ->  distinct;
-%        "span V_n = n"  ->  dim V_n = n; ||y_n - x|| > 1/2  ->  >= 1/2,
-%        as Lemma 5.7 gives
-%   Added (citations only): Lemma 5.7; the proof of Theorem 5.8 for
-%        V_{n-1} closed; Lemma 23.5
-%   Reported: independence of eigenvectors of distinct eigenvalues,
-%        T V_m subset V_m, and the passage from finitely many outside
-%        every ball to countability, are not stated
-%   Figure: the source's sketch of the eigenvalues, redrawn
+%   [p3] Proposition 24.1: that the limit stays in M is not stated
+%   [p3] sigma(V) = {0} and Theorem 24.5 are stated without proof, as
+%        in the source; Theorem 24.7 sharpens 24.5 and is proved
+%   [261126 p1] Theorem 24.3 proof: independence of eigenvectors of
+%        distinct eigenvalues, T V_m subset V_m, and the passage from
+%        finitely many outside every ball to countability, are not
+%        stated
 %
 %  OMITTED
 %   [p1] the two kernel sketches, replaced by one figure on instruction
@@ -180,9 +186,11 @@ Theorem~\ref{thm:compact-tfae}.
 
 Conversely, assume that for every bounded $(x_n)$, $(Tx_n)$ has a convergent
 subsequence. Let $B \subset X$ be bounded, and consider $T(B)$. $\cl{T(B)}$
-is compact, because: take a sequence $(y_n) \subset T(B)$, $y_n = Tx_n$ with
-$x_n \in B$. Then $(x_n)$ is bounded, thus $(y_n)$ has a convergent
-subsequence, so $\cl{T(B)}$ is compact, by Theorem~\ref{thm:compact-tfae}.
+is compact, because: take a sequence $(z_n) \subset \cl{T(B)}$, and choose
+$y_n = Tx_n$ with $x_n \in B$ and $\norm{z_n - y_n} < \frac{1}{n}$. Then
+$(x_n)$ is bounded, thus $(y_n)$ has a convergent subsequence
+$y_{n_k} \to z$, with $z \in \cl{T(B)}$, and then $z_{n_k} \to z$ as well.
+So $\cl{T(B)}$ is compact, by Theorem~\ref{thm:compact-tfae}.
 \end{proof}
 
 % [p2]
@@ -214,17 +222,23 @@ also compact.
 \end{theorem}
 
 \begin{proof}
-Let $(x_n) \subset X$ be bounded. We need $(Tx_n)$ to have a convergent
-subsequence. Use the diagonal method: $(T_1 x_n)$ has a convergent
+Let $(x_n) \subset X$ be bounded, say $\norm{x_n} \le C$ for all $n$, with
+$C > 0$. We need $(Tx_n)$ to have a convergent subsequence. Use the diagonal method: $(T_1 x_n)$ has a convergent
 subsequence $(T_1 x_{1,n})$; $(T_2 x_{1,n})$ has a convergent subsequence
 $(T_2 x_{2,n})$; et cetera. Consider the subsequence
 $(x_{n,n}) \subset (x_n)$. We show that $(Tx_{n,n})$ is Cauchy. Let
-$y_n = x_{n,n}$ and consider
+$y_n = x_{n,n}$ and $\eps > 0$. Choose $r$ with
+$\norm{T - T_r} < \frac{\eps}{3C}$. From the index $r$ on, $(y_n)$ is a
+subsequence of $(x_{r,n})$, so $(T_r y_n)$ converges, and there is an $N$
+with $\norm{T_r y_j - T_r y_k} < \frac{\eps}{3}$ for all $j, k > N$. Then
+for $j, k > N$,
 \[
   \norm{Ty_j - Ty_k}
   \le \norm{Ty_j - T_r y_j} + \norm{T_r y_j - T_r y_k}
-    + \norm{T_r y_k - T y_k} < \eps .
+    + \norm{T_r y_k - T y_k} < \eps ,
 \]
+since $\norm{Ty - T_r y} \le \norm{T - T_r}\,C < \frac{\eps}{3}$ for
+$y = y_j, y_k$.
 So $(Ty_n)$ is Cauchy in $Y$, so it converges, as $Y$ is a Banach space.
 \end{proof}
 
@@ -238,7 +252,7 @@ because: let
   \Bigl(\frac{x_1}{1}, \frac{x_2}{2}, \dots, \frac{x_N}{N}, 0, 0, \dots
   \Bigr) .
 \]
-$T_N$ is compact, since $\dim \operatorname{Ran} T_N = N < \infty$, by
+$T_N$ is compact, since $\dim \operatorname{im} T_N = N < \infty$, by
 Lemma~\ref{lem:finite-rank}; and $T_N \to T$, so $T$ is compact, by
 Theorem~\ref{thm:compact-limit}, $\lp{2}$ being a Banach space by
 Theorem~\ref{thm:lp-banach}. Check $T_N \to T$, that is,
@@ -296,12 +310,15 @@ of any compact $T \in \Bopone{X}$.
 \end{corollary}
 
 \begin{proof}
-Assume $0 \in \rho(T)$; then $T^{-1}$ exists and is bounded, so
+Assume $0 \in \rho(T)$; then $T^{-1}$ exists, is bounded, and is defined on
+all of $X$, by Lemma~\ref{lem:resolvent-domain}, so
 $T T^{-1} = I$ must be compact, by Lemma~\ref{lem:compact-ideal}, which is a
 contradiction, by Lemma~\ref{lem:compact-basic} (2).
 \end{proof}
 
 % [p3]
+\section{The spectrum of a compact operator}
+
 \begin{proposition}\label{prop:compact-kernel}
 Let $X$ be a Banach space, $T \in \Bopone{X}$ compact, and
 $T_\lambda = T - \lambda I$. Then for every $\lambda \ne 0$ in $\C$,
@@ -348,7 +365,7 @@ and the only possible limit point is $0$; that is, there are finitely many
 eigenvalues outside $B(0, r)$ for every $r > 0$.
 \end{theorem}
 
-% [scans/funkanal_261126.pdf, p1]
+% [261126 p1]
 \begin{proof}
 It is sufficient to prove that for every $\eps_0 > 0$ there are only finitely
 many eigenvalues $\lambda$ such that $\abs{\lambda} > \eps_0$. By

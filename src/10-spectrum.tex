@@ -1,10 +1,16 @@
 % =====================================================================
-%  Lecture 2026-11-12
+%  Lecture 2026-11-12: Properties of the spectrum, spectra of
+%                      self-adjoint operators
 %
-%  Reordered: the theorem that the spectrum is nonempty is placed before
-%  the definition of the spectral radius, which presupposes it.
+%  STRUCTURE
+%   - the first part continues Section 21; the heading of Section 22 is
+%     coined
+%   - the theorem that the spectrum is nonempty is placed before the
+%     definition of the spectral radius, which presupposes it
+%   - Remark 22.5 placed after the proof of Proposition 22.4 (full
+%     review)
 %
-%  Normalized silently:
+%  NORMALIZED SILENTLY
 %   - B_{||T||}(0) written as the closed ball, B_r(lambda_0) as
 %     B(lambda_0, r)
 %   - R_lambda used for R_lambda(T) when T is fixed, stated once
@@ -38,12 +44,14 @@
 %        Corollary 18.5, and R_lambda = R_mu forcing lambda = mu
 %   [p2] eigenvalues real: x != 0
 %   [p2] real spectrum: <Tx, x> real by Theorem 16.4
+%   [p2] Theorem 22.3 and Proposition 22.4: the converse direction of
+%        Lemma 22.2 named where it is used (full review)
 %   [p3] [m, M]: x = 0; the case lambda < m, symmetric; non-real lambda
 %        by Theorem 22.3; the lemma cited for the conclusion
+%   [p3] Proposition 22.6: the hypotheses of Proposition 22.4 made
+%        explicit (full review)
 %
 %  REPORTED BUT UNMODIFIED GAPS
-%   [p1] closed spectrum uses Lemma 21.7 in the case T in B(X), which is
-%        not proved there
 %   [p2] Gelfand formula and spectral mapping theorem stated without
 %        proof, as in the source
 %   [p2] Liouville's theorem used from complex analysis
@@ -229,8 +237,8 @@ $\sigma(T) \subset [-\norm{T}, \norm{T}]$.
 
 \begin{proof}
 Let $\lambda = \alpha + i\beta$ where $\beta \ne 0$. We claim that
-$\lambda \in \rho(T)$, so $R_\lambda \in \Bopone{H}$. By
-Lemma~\ref{lem:sa-regular} we need a $c$ with
+$\lambda \in \rho(T)$, so $R_\lambda \in \Bopone{H}$. By the converse
+direction of Lemma~\ref{lem:sa-regular} we need a $c$ with
 $\norm{(T - \lambda I)x} \ge c\norm{x}$ for all $x \in H$. We have
 \[
   \ip{T_\lambda x}{x} = \ip{Tx}{x} - \lambda\ip{x}{x} ,
@@ -264,17 +272,11 @@ Let $H \ne \set{0}$, $T \in \Bopone{H}$ with $T = T^*$, and
 Then $\sigma(T) \subset [m, M]$.
 \end{proposition}
 
-\begin{remark}
-$M \le \norm{T}$, since
-$\abs{\ip{Tx}{x}} \le \norm{Tx}\,\norm{x} \le \norm{T}\,\norm{x}^2 =
-\norm{T}$ for $\norm{x} = 1$. Similarly $m \ge -\norm{T}$.
-\end{remark}
-
-\begin{proof}[Proof of Proposition~\ref{prop:sa-m-M}]
+\begin{proof}
 Non-real $\lambda$ lie in $\rho(T)$ by Theorem~\ref{thm:sa-real-spectrum}.
-Let $c > 0$ and $\lambda = M + c$; we claim $\lambda \in \rho(T)$. By
-Lemma~\ref{lem:sa-regular} we need $\norm{(T - \lambda I)x} \ge c\norm{x}$.
-For $x = 0$ this holds. For $x \ne 0$ let $v = \frac{x}{\norm{x}}$; then
+Let $c > 0$ and $\lambda = M + c$; we claim $\lambda \in \rho(T)$. By the
+converse direction of Lemma~\ref{lem:sa-regular} we need
+$\norm{(T - \lambda I)x} \ge c\norm{x}$. For $x = 0$ this holds. For $x \ne 0$ let $v = \frac{x}{\norm{x}}$; then
 $\ip{Tx}{x} = \norm{x}^2 \ip{Tv}{v} \le \norm{x}^2 M$. So
 \[
   \norm{T_\lambda x}\,\norm{x} \ge -\ip{T_\lambda x}{x}
@@ -286,7 +288,14 @@ $\lambda = m - c$ is symmetric, with
 $\norm{T_\lambda x}\,\norm{x} \ge \ip{T_\lambda x}{x} \ge c\norm{x}^2$.
 \end{proof}
 
+\begin{remark}
+$M \le \norm{T}$, since
+$\abs{\ip{Tx}{x}} \le \norm{Tx}\,\norm{x} \le \norm{T}\,\norm{x}^2 =
+\norm{T}$ for $\norm{x} = 1$. Similarly $m \ge -\norm{T}$.
+\end{remark}
+
 \begin{proposition}\label{prop:sa-m-M-in-spectrum}
+Let $H$, $T$, $m$ and $M$ be as in Proposition~\ref{prop:sa-m-M}. Then
 $m$ and $M$ are in $\sigma(T)$, and
 $\norm{T} = \max\set{\abs{m}, \abs{M}} = \sup_{\norm{x} = 1}
 \abs{\ip{Tx}{x}}$.

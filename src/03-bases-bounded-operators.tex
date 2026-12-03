@@ -1,8 +1,20 @@
 % =====================================================================
-%  Lecture 2026-09-24
+%  Lecture 2026-09-24: Bases, bounded linear operators, the space of
+%                      bounded operators
 %
-%  Presentation normalized silently: underlined vectors, script letters
-%  for spaces, L^2 written L_2, spelling.
+%  STRUCTURE
+%   - notes taken by a different writer; sections follow the source,
+%     bases first
+%   - the remark on algebraic bases placed after the proof of Theorem
+%     7.13, and Corollary 9.6 with Notation 9.7 after the proof of
+%     Theorem 9.5, so that statements and proofs stay together (full
+%     review)
+%
+%  NORMALIZED SILENTLY
+%   - underlined vectors written plain
+%   - script letters for spaces written plain
+%   - L^2 written L_2
+%   - spelling
 %
 %  CORRECTED SOURCE ERRORS
 %   [p1] algebraic basis defined in a normed space  ->  in a vector
@@ -53,7 +65,7 @@
 %   [p7] integral operator: T_K f continuous, by uniform continuity of K
 %   [p7] bounded implies continuous: the case T = 0
 %   [p8] corollary on continuity at 0: the converse used only that
-%   [p8] B(X,Y) is a vector space: supplied in place of the homework box
+%   [p8] B(X,Y) is a vector space: supplied in place of the boxed exercise
 %   [p8] norm axioms: ||T|| = 0 => T = 0 via ||Tx|| <= ||T|| ||x||;
 %        homogeneity written out
 %   [p9] completeness of B(X,Y): linearity of the limit, and boundedness
@@ -66,7 +78,8 @@
 %   [p7] incompleteness of the polynomials under ||.||_infty asserted
 %
 %  OMITTED
-%   [p5, p6, p7] homework boxes ||M_f|| = ||f||_infty,
+%   [p4, p7, p9] the writer's asides and crossed-out lines
+%   [p5, p6, p7] boxed exercises ||M_f|| = ||f||_infty,
 %        ||M_x|| = ||x||_infty, ||I|| = 1, ||T_K|| = ||K||_infty, as
 %        unsolved exercises. The last is false: ||T_K|| =
 %        sup_x int |K(x,y)| dy, and K(x,y) = y has ||K||_infty = 1,
@@ -74,7 +87,6 @@
 %   [p6] the matrix sketches, including "T^T = T", and the kernel square;
 %        the matrix analogy is kept as a formula
 %   [p10] the invertibility sketch
-%   [p4, p7, p9] the writer's asides and crossed-out lines
 % =====================================================================
 
 % [p1]
@@ -91,7 +103,7 @@ $\alpha_i \in \K$ and $I$ finite.
 Let $1 \le p < \infty$ and $e_n = (0, \dots, 0, 1, 0, \dots)$, with the $1$
 in position $n$. The set $E = \set{e_1, e_2, \dots}$ is not an algebraic
 basis of $\lp{p}$: a finite combination of the $e_n$ has only finitely many
-non-zero coordinates, while $(2^{-n})_n \in \lp{p}$ has infinitely many.
+nonzero coordinates, while $(2^{-n})_n \in \lp{p}$ has infinitely many.
 \end{example}
 
 \begin{definition}[Convergent series]\label{def:series}
@@ -144,7 +156,7 @@ representation at all.
 $\lp{\infty}$ is not separable. The sequences with every term $0$ or $1$ form
 an uncountable set, and any two distinct ones have $\norm{\cdot}_\infty$
 distance $1$. The balls of radius $\frac{1}{3}$ around them are therefore
-pairwise disjoint: a common point would put the two centres at distance at
+pairwise disjoint: a common point would put the two centers at distance at
 most $\frac{2}{3}$. A dense set meets every one of these balls, and meets
 distinct balls in distinct points, so it is uncountable.
 \end{remark}
@@ -216,8 +228,8 @@ element, an $m \in P$ such that $m \le p$ implies $p = m$.
 
 % [p3]
 \begin{remark}
-The \emph{axiom of choice} states that $\prod_{i \in I} A_i$ is non-empty
-whenever every $A_i$ is non-empty, that is, that there is a family
+The \emph{axiom of choice} states that $\prod_{i \in I} A_i$ is nonempty
+whenever every $A_i$ is nonempty, that is, that there is a family
 $(a_i)_{i \in I}$ with $a_i \in A_i$ for every $i$.
 \end{remark}
 
@@ -226,16 +238,12 @@ $(a_i)_{i \in I}$ with $a_i \in A_i$ for every $i$.
 Every vector space has an algebraic basis.
 \end{theorem}
 
-\begin{remark}
-An algebraic basis has no connection to any norm on the space.
-\end{remark}
-
-\begin{proof}[Proof of Theorem~\ref{thm:hamel-exists}]
+\begin{proof}
 Let $P$ be the family of linearly independent subsets of the vector space
 $X$, and write $I \le J$ if $I \subseteq J$. This is a partial order: it is
 reflexive, $I \le I$; antisymmetric, $I \le J$ and $J \le I$ give $I = J$;
 and transitive, $I \le J$ and $J \le K$ give $I \le K$. The family is
-non-empty, since $\emptyset \in P$.
+nonempty, since $\emptyset \in P$.
 
 % [p3]
 Let $\mathcal{C} \subset P$ be a chain. Its union $U$ is linearly
@@ -252,6 +260,10 @@ of $x$ must be $0$, since otherwise $x \in \operatorname{span} S$, and then
 the remaining coefficients vanish by independence of $S$. This contradicts
 maximality, so $S$ is an algebraic basis.
 \end{proof}
+
+\begin{remark}
+An algebraic basis has no connection to any norm on the space.
+\end{remark}
 
 \begin{definition}[Absolute convergence]\label{def:abs-conv}
 A series $\sum_{i=1}^{\infty} x_i$ in a normed space $X$ is
@@ -538,15 +550,7 @@ If $(Y, \norm{\cdot})$ is a Banach space, then so is
 $(\Bop{X}{Y}, \norm{\cdot})$.
 \end{theorem}
 
-\begin{corollary}\label{cor:dual-banach}
-$(\Bop{X}{\K}, \norm{\cdot})$ is a Banach space for every normed space $X$.
-\end{corollary}
-
-\begin{notation}\label{not:dual}
-$X' = (\Bop{X}{\K}, \norm{\cdot})$ is the \emph{dual space} of $X$.
-\end{notation}
-
-\begin{proof}[Proof of Theorem~\ref{thm:BXY-banach}]
+\begin{proof}
 Let $(T_n) \subset \Bop{X}{Y}$ be a Cauchy sequence: for every $\eps > 0$
 there is an $N$ with $\norm{T_n - T_m} \le \eps$ for all $n, m > N$. For
 each $x \in X$, Remark~\ref{rem:op-norm-bound} gives
@@ -570,6 +574,14 @@ Thus $T_n - T$ is bounded with $\norm{T_n - T} \le \eps$, so
 $T = T_n - (T_n - T) \in \Bop{X}{Y}$ by Theorem~\ref{thm:BXY-normed}, and
 $\norm{T_n - T} \le \eps$ for all $n > N$ means $T_n \to T$.
 \end{proof}
+
+\begin{corollary}\label{cor:dual-banach}
+$(\Bop{X}{\K}, \norm{\cdot})$ is a Banach space for every normed space $X$.
+\end{corollary}
+
+\begin{notation}\label{not:dual}
+$X' = (\Bop{X}{\K}, \norm{\cdot})$ is the \emph{dual space} of $X$.
+\end{notation}
 
 \begin{proposition}[Composition]\label{prop:composition}
 If $T \in \Bop{Y}{Z}$ and $S \in \Bop{X}{Y}$, then $TS \in \Bop{X}{Z}$ and

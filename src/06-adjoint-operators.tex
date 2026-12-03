@@ -1,15 +1,24 @@
 % =====================================================================
-%  Lecture 2026-10-15
+%  Lecture 2026-10-15: Adjoint operators; self-adjoint, unitary and
+%                      normal operators; orthonormal sequences
 %
-%  Normalized silently:
+%  STRUCTURE
+%   - assembled from three photographs in the order they were sent; the
+%     headings of Sections 15 and 16 are coined
+%   - the proof of Theorem 16.5 placed directly after its statement,
+%     before the remark it precedes in the source
+%   - the rotation remark placed after the proof of Lemma 16.2 (full
+%     review)
+%
+%  NORMALIZED SILENTLY
 %   - H_1, H_2 and H for Hilbert spaces, as in Section 14
 %   - the supremum variable in the norm identity of the adjoint, called
 %     z in the source as well as the representing vector, renamed u
 %   - in property (5), <Tx, Tx> = <x, T*Tx> directly from the definition
 %   - "real space" and "complex space" for L_{2,R} and L_{2,C}, as in
 %     Example 7.8
-%   - the proof of the product theorem placed directly after its
-%     statement, before the remark it precedes in the source
+%   - a repeated "S is not unitary" in Example 16.10 deleted (full
+%     review)
 %
 %  CORRECTED SOURCE ERRORS
 %   [p1] lemma hypothesis T in C(H_1, H_2)  ->  B(H_1, H_2)
@@ -55,7 +64,6 @@
 %        addressed here
 %
 %  OMITTED
-%   [p1] course logistics in the top right margin
 %   [p2] a doodle
 % =====================================================================
 
@@ -200,13 +208,7 @@ Let $T \in \Bop{H_1}{H_2}$. Then:
 \end{enumerate}
 \end{lemma}
 
-\begin{remark}
-Item (2) does not hold on real spaces. For example, let $T$ be the rotation
-of $\R^2$ by $90^\circ$, $T(x_1, x_2) = (-x_2, x_1)$. Then $T \ne 0$, but
-$\ip{Tx}{x} = -x_2 x_1 + x_1 x_2 = 0$ for every $x$.
-\end{remark}
-
-\begin{proof}[Proof of Lemma~\ref{lem:zero-operator}]
+\begin{proof}
 (1) If $T = 0$, then $\ip{Tx}{y} = \ip{0}{y} = 0$. Conversely, if
 $\ip{Tx}{y} = 0$ for all $x, y$, then
 $\sup_{\norm{x} \le 1, \norm{y} \le 1} \abs{\ip{Tx}{y}} = 0$. By the first two
@@ -228,6 +230,12 @@ $i\ip{Tx}{y} - i\ip{Ty}{x} = 0$. Dividing the second equation by $i$ and
 adding it to the first, $2\ip{Tx}{y} = 0$. So $\ip{Tx}{y} = 0$ for all
 $x, y$, and $T = 0$ by (1).
 \end{proof}
+
+\begin{remark}
+Item (2) does not hold on real spaces. For example, let $T$ be the rotation
+of $\R^2$ by $90^\circ$, $T(x_1, x_2) = (-x_2, x_1)$. Then $T \ne 0$, but
+$\ip{Tx}{x} = -x_2 x_1 + x_1 x_2 = 0$ for every $x$.
+\end{remark}
 
 \begin{theorem}\label{thm:self-adjoint-real}
 Let $T \in \Bopone{H}$. Then:
@@ -334,8 +342,7 @@ in infinite dimensions. Take the shift operator
 \]
 $S$ is isometric, since $\norm{Sx}^2 = \sum_{i} \abs{x_i}^2 = \norm{x}^2$,
 but it is not surjective, since every element of $\operatorname{im} S$ has
-first coordinate $0$, so $e_1 \notin \operatorname{im} S$. $S$ is not
-unitary either. Its adjoint is given by the “chop”
+first coordinate $0$, so $e_1 \notin \operatorname{im} S$. Its adjoint is given by the “chop”
 \[
   S^* \colon (y_1, y_2, \dots) \longmapsto (y_2, y_3, \dots) .
 \]

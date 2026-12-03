@@ -1,11 +1,16 @@
 % =====================================================================
-%  Lecture 2026-12-03
+%  Lecture 2026-12-03: Approximation by finite-rank operators,
+%                      topologies and weak topologies
 %
-%  The remark after the proposition (on a Banach space, a norm limit of
-%  finite-rank operators is compact) repeats Lemma 23.7 with
-%  Theorem 23.8; it is typeset as a pointer back.
+%  STRUCTURE
+%   - both section headings are coined; Section 26 holds the proposition
+%     on finite-rank approximation, on instruction
+%   - Section 27 starts at the definition of a topology, on instruction;
+%     its material is supplementary
+%   - the remark after Proposition 26.1 repeats Lemma 23.7 with Theorem
+%     23.8 and is typeset as a pointer back
 %
-%  Normalized silently:
+%  NORMALIZED SILENTLY
 %   - h_x written g_x, the notation of Remark 11.5
 %   - "every functional" read as every element of X', resp. X''
 %   - the power set written \mathcal{P}(X); the sets of a topology
@@ -13,32 +18,36 @@
 %   - X'' = X read in the sense of Definition 11.6
 %
 %  CORRECTED SOURCE ERRORS
-%   [p1] Proposition 25.1 proof: "we claim ||T - PT|| < eps", while the
+%   [p1] Proposition 26.1 proof: "we claim ||T - PT|| < eps", while the
 %        supremum of values < eps only gives <= eps  ->  <= eps
 %   [p1] weakly open sets: "f_i(x - x_0) < eps"  ->  |f_i(x - x_0)| < eps;
 %        "W is weakly open if"  ->  "if and only if"
+%   [p1] Corollary 27.7 proof: equality of the weak* and weak topologies
+%        on X' is not the fact needed  ->  j carries sigma(X, X') onto
+%        sigma(X'', X') and the unit ball onto the unit ball, then
+%        Banach-Alaoglu for X'; on instruction, in the source's style
 %
-%  ADDITIONS (citations only)
-%   [p1] Proposition 25.1: Definition 5.1, the proof of Theorem 5.8,
+%  ADDITIONS
+%   [p1] Proposition 26.1: Definition 5.1, the proof of Theorem 5.8,
 %        Remark 13.3, Proposition 13.16 and its proof; eps = 1/n
 %        named to produce the sequence
-%   [p1] Corollary 26.6: Definition 11.6
+%   [p1] Corollary 27.7: Definition 11.6, Remark 18.4
+%   [p1] remark after Proposition 27.3: weak convergence is convergence
+%        in sigma(X, X'), on instruction
 %
 %  REPORTED BUT UNMODIFIED GAPS
-%   [p1] Proposition 25.1: that P, hence Q = PT, is bounded is used
+%   [p1] Proposition 26.1: that P, hence Q = PT, is bounded is used
 %        but not shown (||Px|| <= ||x|| by orthogonality)
-%   [p1] Proposition 26.3 stated without proof, as in the source
+%   [p1] Proposition 27.3 stated without proof, as in the source
 %   [p1] Banach-Alaoglu stated without proof, as in the source
-%   [p1] Corollary 26.6 proof, kept on instruction: the equality of
-%        the weak* and weak topologies on X' is not the fact needed.
-%        What is needed is that the natural map j: X -> X'' is a
-%        homeomorphism from sigma(X, X') onto sigma(X'', X'), since
-%        f(x) = g_x(f), and maps the closed unit ball of X onto that
-%        of X'' (Remark 18.4); Banach-Alaoglu applied to X' then gives
-%        the claim.
+%   [p1] Corollary 27.7: that j carries sigma(X, X') onto
+%        sigma(X'', X') is justified by f(x) = g_x(f) only
+%
+%  OMITTED
+%   [p1] a crossed-out word in the page header
 % =====================================================================
 
-% [scans/funkanal_261203.pdf, p1]
+% [p1]
 \section{Approximation by finite-rank operators}
 
 \begin{proposition}\label{prop:finite-rank-approx}
@@ -49,11 +58,11 @@ $\norm{Q_n - T} \to 0$.
 \end{proposition}
 
 \begin{proof}
-Let $\eps > 0$ and $K = \cl{T(B_1(0))}$. $K$ is compact, as $T$ is compact,
+Let $\eps > 0$ and $K = \cl{T(B(0,1))}$. $K$ is compact, as $T$ is compact,
 so we can cover $K$ with finitely many balls of radius $\eps$, by
 Definition~\ref{def:compact}:
 \[
-  K \subset \bigcup_{i=1}^{N} B_\eps(x_i) .
+  K \subset \bigcup_{i=1}^{N} B(x_i, \eps) .
 \]
 Let $V = \operatorname{span}\set{x_1, \dots, x_N}$. $V$ is
 finite-dimensional, so closed, as in the proof of
@@ -67,7 +76,7 @@ $\norm{T - Q} \le \eps$, where
 $\norm{T - PT} = \sup_{\norm{x} \le 1} \norm{(T - PT)x}$.
 
 Let $\norm{x} \le 1$. Then $Tx \in K$, so there is an $i$ with
-$Tx \in B_\eps(x_i)$, that is, $\norm{Tx - x_i} < \eps$. But $x_i \in V$,
+$Tx \in B(x_i, \eps)$, that is, $\norm{Tx - x_i} < \eps$. But $x_i \in V$,
 so
 \[
   \norm{Tx - PTx} \le \norm{Tx - x_i} < \eps .
@@ -106,11 +115,16 @@ the smallest topology such that every $f \in X'$ is continuous.
 Let $X$ be a normed space. A set $W \subset X$ is weakly open if and only if
 for every $x_0 \in W$ there are $f_1, \dots, f_n \in X'$ and $\eps > 0$ with
 \[
-  B_\eps(x_0; f_1, \dots, f_n) \coloneqq
+  B(x_0; f_1, \dots, f_n, \eps) \coloneqq
   \set{x \in X : \abs{f_i(x - x_0)} < \eps \text{ for } i = 1, \dots, n}
   \subset W .
 \]
 \end{proposition}
+
+\begin{remark}\label{rem:weak-convergence-topology}
+A sequence converges in $\sigma(X, X')$ if and only if it converges weakly
+in the sense of Definition~\ref{def:weak}.
+\end{remark}
 
 \begin{definition}[Weak and weak* topologies on the dual]
 \label{def:weak-star}
@@ -130,12 +144,17 @@ Let $X$ be a normed space. The closed unit ball of $X'$ is weak*-compact.
 \end{theorem}
 
 \begin{corollary}\label{cor:reflexive-weakly-compact}
-If $X$ is reflexive, then the closed unit ball $\cl{B_1(0)} \subset X$ is
+If $X$ is reflexive, then the closed unit ball $\cl{B(0,1)} \subset X$ is
 weakly compact.
 \end{corollary}
 
 \begin{proof}
-$X$ is reflexive, so $X'' = X$, by Definition~\ref{def:reflexive}, and the
-weak* topology on $X'$ is the same as the weak topology. Also
-$X = (X')'$, so we can apply the Banach--Alaoglu theorem.
+$X$ is reflexive, so $X'' = X$, by Definition~\ref{def:reflexive}: the
+natural map $j$ is a linear bijection, and it is isometric, by
+Remark~\ref{rem:j-isometric}, so it maps the closed unit ball of $X$ onto the
+closed unit ball of $X''$. Since $f(x) = g_x(f)$ for $f \in X'$, the map $j$
+also carries the weak topology $\sigma(X, X')$ on $X$ onto the weak*
+topology $\sigma(X'', X')$ on $X'' = (X')'$. So we can apply the
+Banach--Alaoglu theorem to $X'$: the closed unit ball of $X''$ is
+weak*-compact, hence the closed unit ball of $X$ is weakly compact.
 \end{proof}

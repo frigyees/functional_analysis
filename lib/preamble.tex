@@ -1,5 +1,5 @@
 % =====================================================================
-%  preamble.tex: class, packages, colours, environments, page style
+%  preamble.tex: class, packages, colors, environments, page style
 % =====================================================================
 
 \documentclass[11pt,a4paper]{article}
@@ -10,7 +10,6 @@
 % ---------- fonts ----------
 \usepackage{fontspec}
 \setmainfont{TeX Gyre Pagella}
-\setsansfont{TeX Gyre Heros}
 % No monospaced font is loaded on purpose. The notes contain no \texttt
 % and no \verb; a family loaded lazily on first use is a portability
 % hazard. Adding one requires \setmonofont by file name, not by family.
@@ -20,29 +19,23 @@
 
 % ---------- mathematics ----------
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{bm}
-\usepackage{mathrsfs}
 % No icomma: the notes are English and use the decimal point. If the
 % decimal separator ever changes, load icomma and then audit every
 % mathematics-mode comma, because a tight comma becomes a separator.
 
 % ---------- graphics ----------
 \usepackage{tikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
 \usetikzlibrary{calc,arrows.meta,patterns,decorations.pathmorphing,positioning}
 
 % ---------- structure ----------
 \usepackage{mdframed}
 \usepackage{enumitem}
-\usepackage{caption}
-\usepackage{float}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage{xcolor}
 
-% ---------- colours ----------
+% ---------- colors ----------
 \definecolor{accent}{HTML}{2B4C7E}
 \definecolor{accentdark}{HTML}{1D3557}
 \definecolor{defaccent}{HTML}{2B4C7E}
@@ -51,10 +44,7 @@
 \definecolor{thmbg}{HTML}{F6EFE7}
 \definecolor{exaccent}{HTML}{2F6B3D}
 \definecolor{exbg}{HTML}{EBF2EA}
-\definecolor{procaccent}{HTML}{6A3D82}
-\definecolor{procbg}{HTML}{F2ECF6}
 \definecolor{rulegrey}{HTML}{B8C4D6}
-\definecolor{missingred}{HTML}{A32020}
 
 % ---------- box geometry ----------
 % nobreak: a box moves to the next page rather than splitting, which
@@ -71,42 +61,28 @@
 \mdfdefinestyle{exboxstyle}{linewidth=0pt,backgroundcolor=exbg,
   innertopmargin=7pt,innerbottommargin=7pt,
   innerleftmargin=9pt,innerrightmargin=9pt,skipabove=9pt,skipbelow=9pt}
-\mdfdefinestyle{procboxstyle}{linewidth=0pt,backgroundcolor=procbg,
-  innertopmargin=7pt,innerbottommargin=7pt,
-  innerleftmargin=9pt,innerrightmargin=9pt,skipabove=9pt,skipbelow=9pt}
 
 % ---------- theorem styles ----------
-% Heads are set in the body colour. The box background carries the
+% Heads are set in the body color. The box background carries the
 % distinction between roles; the head does not repeat it.
-\newtheoremstyle{defstyle}{0pt}{0pt}{\normalfont}{0pt}
-  {\bfseries}{.}{ }{}
-\newtheoremstyle{thmstyle}{0pt}{0pt}{\normalfont}{0pt}
-  {\bfseries}{.}{ }{}
-\newtheoremstyle{exstyle}{0pt}{0pt}{\normalfont}{0pt}
-  {\bfseries}{.}{ }{}
-\newtheoremstyle{procstyle}{0pt}{0pt}{\normalfont}{0pt}
+\newtheoremstyle{boxstyle}{0pt}{0pt}{\normalfont}{0pt}
   {\bfseries}{.}{ }{}
 \newtheoremstyle{remarkstyle}{9pt}{9pt}{\normalfont}{0pt}
   {\itshape}{.}{ }{}
 
 % ---------- environments, one shared counter, reset per section ----------
-\theoremstyle{defstyle}
+\theoremstyle{boxstyle}
 \newtheorem{definition}{Definition}[section]
 \newtheorem{notation}[definition]{Notation}
 
-\theoremstyle{thmstyle}
 \newtheorem{theorem}[definition]{Theorem}
 \newtheorem{proposition}[definition]{Proposition}
 \newtheorem{lemma}[definition]{Lemma}
 \newtheorem{corollary}[definition]{Corollary}
 
-\theoremstyle{exstyle}
 \newtheorem{example}[definition]{Example}
 \newtheorem{counterexample}[definition]{Counterexample}
 \newtheorem{exercise}[definition]{Exercise}
-
-\theoremstyle{procstyle}
-\newtheorem{procedure}[definition]{Procedure}
 
 \theoremstyle{remarkstyle}
 \newtheorem{remark}[definition]{Remark}
@@ -120,7 +96,6 @@
 \surroundwithmdframed[style=exboxstyle]{example}
 \surroundwithmdframed[style=exboxstyle]{counterexample}
 \surroundwithmdframed[style=exboxstyle]{exercise}
-\surroundwithmdframed[style=procboxstyle]{procedure}
 
 % ---------- proof and solution, both unboxed ----------
 \renewcommand{\proofname}{Proof}
@@ -131,11 +106,6 @@
 }{%
   \nobreak\hfill$\lozenge$\par\addvspace{4pt}%
 }
-
-% ---------- illegible or missing source material ----------
-% \missing[page]{what cannot be read}
-\newcommand{\missing}[2][?]{%
-  \textcolor{missingred}{\textsf{\small[\,p#1: #2\,]}}}
 
 % ---------- sectioning ----------
 \titleformat{\section}{\Large\bfseries\color{accent}\raggedright}
@@ -176,9 +146,6 @@
   \addvspace{10pt}%
 }
 
-\newcommand{\notesrule}{%
-  \par\addvspace{6pt}{\color{rulegrey}\hrule height 0.5pt}\addvspace{6pt}}
-
 \pagestyle{fancy}
 \fancyhf{}
 \fancyfoot[C]{\thepage}
@@ -191,6 +158,7 @@
 
 % ---------- links and bookmarks ----------
 \usepackage[bookmarks=true,bookmarksnumbered=true,bookmarksopen=true,
-  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Functional Analysis}]{hyperref}
 
 \input{macros}
